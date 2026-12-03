@@ -167,7 +167,7 @@ function sbtn(l,cx,cy,w,h,col,fn,tc,fs){g.fillStyle=col;g.beginPath();g.roundRec
 function shBuy(m,i){const M=MODES[m],own=M.own(),cost=M.L[i][M.ci];if(M.L[i][M.si]||own.includes(i))return;
 if(D.coins<cost){msg='Need '+(cost-D.coins)+' more coins';msgUntil=performance.now()+2000;return}
 D.coins-=cost;own.push(i);M.set(i);save();sfx('buy')}
-function crateIcon(cx,cy,z,col){const x=cx-z/2,y=cy-z/2;rr(x,y+z*.22,z,z*.78,8,col);rr(x,y+z*.22,z,z*.78,8,'rgba(0,0,0,.15)');rr(x-z*.05,y,z*1.1,z*.3,6,col);rr(x-z*.05,y,z*1.1,z*.3,6,'rgba(255,255,255,.25)');rr(x+z*.42,y,z*.16,z,3,'#ffd60a');txt('?',cx,cy+z*.28,z*.4,1,'#fff')}
+function crateIcon(cx,cy,z,col){const x=cx-z/2,y=cy-z/2;rr(x,y+z*.22,z,z*.78,8,col);rr(x,y+z*.22,z,z*.78,8,'rgba(0,0,0,.15)');rr(x-z*.05,y,z*1.1,z*.3,6,col);rr(x-z*.05,y,z*1.1,z*.3,6,'rgba(255,255,255,.25)');rr(x+z*.42,y,z*.16,z,3,col==='#f5c542'?'#ffffff':'#ffd60a');txt('?',cx,cy+z*.28,z*.4,1,'#fff')}
 function unown(m,f){const M=MODES[m],own=M.own();return M.L.map((v,i)=>i).filter(i=>!own.includes(i)&&f(M.L[i]))}
 function grantRes(r){if(r.k==='coins')D.coins+=r.n;else MODES[{car:0,trail:1,boost:2,star:3}[r.k]].own().push(r.i);return r}
 function poolFor(e){const p=[];unown(0,l=>l[7]===e).forEach(i=>p.push({k:'car',i}));unown(1,l=>l[5]===e).forEach(i=>p.push({k:'trail',i}));unown(3,l=>l[7]===e).forEach(i=>p.push({k:'star',i}));return p}
@@ -251,26 +251,30 @@ const RTAG={coins:'Coins',car:'New car',trail:'New trail',boost:'New boost effec
 function crateSummary(){const G=geo(),n=crateRes.length,cols=n>5?2:1,rows=Math.ceil(n/cols),rw=(G.cw-20)/cols,rh=Math.min(58,(H-SAT-260)/rows);
 txt('You got',W/2,SAT+80,26,1);
 crateRes.forEach((r,k)=>{const x0=G.ox+10+(k%cols)*rw,y0=SAT+110+(k/cols|0)*(rh+6);
-rr(x0,y0,rw-6,rh,12,'rgba(255,255,255,.08)');rr(x0,y0,4,rh,2,RAR[rarityOf(r)][1]);resIcon(r,x0+32,y0+rh/2,rh*.85);txtL(resName(r),x0+62,y0+rh/2-2,r.k==='coins'?18:14,1,r.k==='coins'?'#f5c542':'#fff');txtL((r.adv?'Advent reward · ':r.bonus?'Free reward · ':'')+RTAG[r.k],x0+62,y0+rh/2+16,11,0,(r.bonus||r.adv)?'#f5c542':'#8a90a6')});
+rr(x0,y0,rw-6,rh,12,'rgba(255,255,255,.08)');rr(x0,y0,4,rh,2,RAR[rarityOf(r)][1]);resIcon(r,x0+32,y0+rh/2,rh*.85);txtL(resName(r),x0+62,y0+rh/2-2,r.k==='coins'?18:14,1,r.k==='coins'?'#f5c542':'#fff');txtL((r.adv?'Advent reward · ':r.bonus?'Free reward · ':(r.cn&&r.cn!=='Crate'?r.cn+' · ':''))+RTAG[r.k],x0+62,y0+rh/2+16,11,0,(r.bonus||r.adv)?'#f5c542':'#8a90a6')});
 btn('Done',W/2,SAT+110+rows*(rh+6)+34,220,48,'#3b82f6',()=>{scr=crateBack},'#fff')}
 const ADV=[
-['reach',200,2,{c:100}],['coins',0,15,{c:100}],['runs',0,5,{k:1}],['near',0,5,{c:150}],['dist',0,1000,{x:1}],['pick',0,2,{c:150}],['reach',300,2,{c:200}],['star',0,1,{k:1}],['coins',0,25,{c:200}],['reach',400,1,{x:1}],
-['boost',0,2,{c:200}],['runs',0,8,{c:250}],['near',0,10,{k:2}],['dist',0,2000,{c:300}],['reach',500,1,{x:2}],['coins',0,40,{c:250}],['star',0,2,{c:300}],['reach',350,3,{c:300}],['runs',0,10,{x:1}],['near',0,15,{c:350}],
-['boost',0,3,{k:2}],['dist',0,3000,{c:400}],['reach',600,1,{x:2}],['coins',0,60,{c:500}],['reach',500,2,{i:1,x:2}],['runs',0,6,{c:200}],['pick',0,4,{c:250}],['near',0,12,{c:300}],['dist',0,2500,{x:1}],['reach',400,3,{c:400}],['reach',500,1,{x:3}]];
+['reach',700,3,{c:200}],['coins',0,120,{c:200}],['runs',400,12,{k:1,c:100}],['near',0,40,{c:250}],['dist',0,8000,{x:1,c:100}],['pick',0,6,{c:250}],['reach',800,3,{m:1}],['star',0,3,{k:2}],['coins',0,200,{c:350}],['reach',1000,1,{x:2}],
+['boost',0,4,{c:350}],['runs',500,15,{m:1,c:150}],['near',0,70,{k:2,c:150}],['dist',0,12000,{c:500}],['reach',1200,2,{l:1}],['coins',0,350,{c:450}],['star',0,5,{m:1}],['reach',900,4,{x:2,c:200}],['runs',500,20,{x:2}],['near',0,100,{m:1,c:250}],
+['boost',0,6,{k:3}],['dist',0,15000,{m:2}],['reach',1500,1,{l:1,x:1}],['coins',0,500,{c:800}],['reach',1100,3,{i:1,x:2,m:1}],['runs',600,15,{c:400,k:1}],['pick',0,10,{c:450}],['near',0,80,{m:1,c:300}],['dist',0,12000,{x:2}],['reach',1200,3,{l:1,c:500}],['reach',2000,1,{l:2,x:3}]];
 let advSel=0;
 function advDay(){const d=nowDate();return d.getMonth()===11?d.getDate():0}
 function advState(){const y=nowDate().getFullYear();if(!D.adv||D.adv.y!==y)D.adv={y,p:{},c:{}};return D.adv}
-function advTrack(t,n){const day=advDay();if(!day)return;const q=ADV[day-1];if(!q||q[0]!==t)return;const a=advState();if(a.c[day])return;let p=a.p[day]||0;if(t==='reach'){if(n>=q[1])p+=1}else p+=n;a.p[day]=Math.min(q[2],p)}
-function advText(q){const[t,x,n]=q;return t==='reach'?'Reach '+x+' m '+(n===1?'once':n+' times')+' today':t==='dist'?'Travel '+n.toLocaleString()+' m in total today':t==='coins'?'Collect '+n+' road coins today':t==='near'?'Make '+n+' close calls today':t==='runs'?'Play '+n+' runs today':t==='star'?'Use '+(n===1?'a Star power-up':n+' Star power-ups')+' today':t==='boost'?'Use '+(n===1?'a Boost power-up':n+' Boost power-ups')+' today':'Pick up '+n+' power-ups today'}
+function advTrack(t,n){const day=advDay();if(!day)return;const q=ADV[day-1];if(!q||q[0]!==t)return;const a=advState();if(a.c[day])return;let p=a.p[day]||0;if(t==='reach'||t==='runs'){if(n>=q[1])p+=1}else p+=n;a.p[day]=Math.min(q[2],p)}
+function advText(q){const[t,x,n]=q;return t==='reach'?'Reach '+x+' m '+(n===1?'once':n+' times')+' today':t==='dist'?'Travel '+n.toLocaleString()+' m in total today':t==='coins'?'Collect '+n+' road coins today':t==='near'?'Make '+n+' close calls today':t==='runs'?'Finish '+n+' runs of '+x+' m+ today':t==='star'?'Use '+(n===1?'a Star power-up':n+' Star power-ups')+' today':t==='boost'?'Use '+(n===1?'a Boost power-up':n+' Boost power-ups')+' today':'Pick up '+n+' power-ups today'}
 function advClaimable(){const a=advState(),day=advDay();let c=0;for(let d=1;d<=Math.min(day,31);d++)if(!a.c[d]&&(a.p[d]||0)>=ADV[d-1][2])c++;return c}
-function rewardLine(cx,cy,r,fs){const parts=[];if(r.k)parts.push(r.k+(r.k>1?' crates':' crate'));if(r.x)parts.push(r.x+' Christmas '+(r.x>1?'crates':'crate'));if(r.i)parts.push('Seasonal item');
-const tx=parts.join(' + ');g.font=F(fs,1);const cw=r.c?fs*1.1+5+g.measureText(String(r.c)).width:0,tw=tx?g.measureText(tx).width:0,gap=r.c&&tx?10:0,x0=cx-(cw+gap+tw)/2;
-if(r.c)priceTag(x0+cw/2,cy,r.c,fs,'#f5c542');if(tx){g.textAlign='left';g.fillStyle='#fff';g.font=F(fs,1);g.fillText(tx,x0+cw+gap,cy+fs*.35);g.textAlign='center'}}
+function rewardLine(cx,cy,r,fs,maxW){maxW=maxW||270;const parts=[];if(r.k)parts.push(r.k+(r.k>1?' crates':' crate'));if(r.x)parts.push(r.x+' Christmas '+(r.x>1?'crates':'crate'));if(r.m)parts.push(r.m+' Mythical '+(r.m>1?'crates':'crate'));if(r.l)parts.push(r.l+' Legendary '+(r.l>1?'crates':'crate'));if(r.i)parts.push('Seasonal item');
+const tx=parts.join(' + '),meas=f=>{g.font=F(f,1);return[r.c?f*1.1+5+g.measureText(String(r.c)).width:0,tx?g.measureText(tx).width:0,r.c&&tx?10:0]};
+let m=meas(fs);const tot=m[0]+m[1]+m[2];if(tot>maxW){fs=fs*maxW/tot;m=meas(fs)}
+const[cw,tw,gap]=m,x0=cx-(cw+gap+tw)/2;if(r.c)priceTag(x0+cw/2,cy,r.c,fs,'#f5c542');if(tx){g.textAlign='left';g.fillStyle='#fff';g.font=F(fs,1);g.fillText(tx,x0+cw+gap,cy+fs*.35);g.textAlign='center'}}
+function tierRoll(q){const pool=[];MODES.forEach((M,m)=>{const own=M.own();M.L.forEach((it,i)=>{if(!it[M.si]&&it[M.ci]>0&&!own.includes(i)&&itemRar(m,i)===q)pool.push({k:['car','trail','boost','star'][m],i})})});return pool.length?grantRes(rndPick(pool)):grantRes({k:'coins',n:q===4?1200:600})}
 function giveAdvent(d,q){const r=q[3],res=[];
 if(r.c){D.coins+=r.c;res.push({k:'coins',n:r.c,adv:true,advDay:d})}
 if(r.i){const p=poolFor('xm');if(p.length){const it=grantRes(rndPick(p));it.adv=true;it.advDay=d;res.push(it)}else{D.coins+=500;res.push({k:'coins',n:500,adv:true,advDay:d})}}
-for(let k=0;k<(r.k||0);k++)res.push(crateRoll(false));
-for(let k=0;k<(r.x||0);k++){res.push(crateRoll(true,['xm']));takeBonus(['xm']).forEach(b=>res.push(b))}
+for(let k=0;k<(r.k||0);k++)res.push(Object.assign(crateRoll(false),{cn:'Crate',col:'#3b82f6'}));
+for(let k=0;k<(r.x||0);k++){res.push(Object.assign(crateRoll(true,['xm']),{cn:'Christmas Crate',col:'#d62839'}));takeBonus(['xm']).forEach(b=>res.push(b))}
+for(let k=0;k<(r.m||0);k++)res.push(Object.assign(tierRoll(3),{cn:'Mythical Crate',col:'#ef4444'}));
+for(let k=0;k<(r.l||0);k++)res.push(Object.assign(tierRoll(4),{cn:'Legendary Crate',col:'#f5c542'}));
 crateRes=res;crateBack='advent';save();crateCol=r.x?'#d62839':'#3b82f6';crateT=performance.now();crateShown=false;crateIdx=0;lastTick=0;crateSeen=-1;scr='open';sfx('crate')}
 function claimAdv(d){const a=advState(),q=ADV[d-1];if(!q||a.c[d]||(a.p[d]||0)<q[2]||d>advDay())return;a.c[d]=1;advSel=0;giveAdvent(d,q)}
 function advent(){const day=advDay(),a=advState();g.fillStyle='rgba(10,12,18,.96)';g.fillRect(0,0,W,H);back();txt('Advent Calendar',W/2,SAT+72,26,1);coinCount();
@@ -303,11 +307,11 @@ btns.push({x:px,y:py,w:pw,h:340,fn:()=>{}});btns.push({x:0,y:0,w:W,h:H,fn:()=>{a
 function openScr(){const now=performance.now(),t=(now-crateT)/1000,n=crateRes.length;g.fillStyle='rgba(8,9,14,.97)';g.fillRect(0,0,W,H);
 if(crateIdx>=n)return crateSummary();
 const r=crateRes[crateIdx],rar=RAR[rarityOf(r)],T1=(r.bonus||r.adv)?1.1:2.8,cx=W/2,cy=H*.4,C=rarityOf(r)===5?['#f5c542','#cbd5e1']:[rar[1]];
-{const nc=crateRes.filter(x=>!x.bonus&&!x.adv).length,ic=crateRes.slice(0,crateIdx+1).filter(x=>!x.bonus&&!x.adv).length;if(r.adv)txt('Advent reward!',W/2,SAT+70,22,1,'#f5c542');else if(r.bonus)txt('Free seasonal reward!',W/2,SAT+70,22,1,'#f5c542');else txt('Crate '+ic+' of '+nc,W/2,SAT+70,20,1,'#aab0c4')}
+{const nc=crateRes.filter(x=>!x.bonus&&!x.adv).length,ic=crateRes.slice(0,crateIdx+1).filter(x=>!x.bonus&&!x.adv).length;if(r.adv)txt('Advent reward!',W/2,SAT+70,22,1,'#f5c542');else if(r.bonus)txt('Free seasonal reward!',W/2,SAT+70,22,1,'#f5c542');else txt((r.cn||'Crate')+' '+ic+' of '+nc,W/2,SAT+70,20,1,'#aab0c4')}
 if(n>1){for(let k=0;k<n;k++){g.fillStyle=(crateRes[k].bonus||crateRes[k].adv)?(k<=crateIdx?'#f5c542':'rgba(245,197,66,.35)'):k<crateIdx?'#7ee787':k===crateIdx?'#fff':'rgba(255,255,255,.2)';circ(W/2+(k-(n-1)/2)*16,SAT+90,4)}btn('Skip all',W-62,SAT+62,96,36,'#2b2f3d',()=>{crateIdx=n},'#fff',13)}
 if(t<T1){const p=t/T1,amp=2+p*p*18,sw=Math.sin(t*(30+p*30));
 C.forEach((c,k)=>glow(cx+(C.length>1?(k?-34:34)*p:0),cy,70+p*190,c,.08+(C.length>1?.38:.5)*p*p));
-g.save();g.translate(cx+sw*amp,cy+Math.abs(Math.sin(t*9))*p*-10);g.rotate(sw*.05*(.3+p));const sc=1+.05*Math.sin(t*12)+p*.1;g.scale(sc,sc);crateIcon(0,0,120,crateCol);g.restore();
+g.save();g.translate(cx+sw*amp,cy+Math.abs(Math.sin(t*9))*p*-10);g.rotate(sw*.05*(.3+p));const sc=1+.05*Math.sin(t*12)+p*.1;g.scale(sc,sc);crateIcon(0,0,120,r.col||crateCol);g.restore();
 txt(r.adv?'Day '+r.advDay+' reward':r.bonus?SEAS_PITY+' seasonal crates opened!':'Opening'+'.'.repeat(1+Math.floor(t*2.5)%3),W/2,cy+130,20,1,(r.bonus||r.adv)?'#f5c542':'#fff');
 const iv=.3-.22*p;if(now-lastTick>iv*1000){lastTick=now;tone(220+p*620,0,.06,'square',.05)}
 if(t>T1-.45){g.fillStyle='rgba(255,255,255,'+(.3*((t-(T1-.45))/.45))+')';g.fillRect(0,0,W,H)}
@@ -320,7 +324,7 @@ if(u<1.2)for(let k=0;k<28;k++){const a=k*2.399,sp=110+(k*37%190),d=sp*u*(1-.25*u
 g.save();g.translate(cx,cy);g.scale(e,e);resIcon(r,0,0,200);g.restore();
 const fa=Math.max(0,1-u/.35);if(fa>0){g.fillStyle='rgba(255,255,255,'+fa+')';g.fillRect(0,0,W,H)}
 const ta=Math.min(1,Math.max(0,(u-.25)/.4));g.globalAlpha=ta;
-txt(resName(r),W/2,cy+150,r.k==='coins'?34:26,1,r.k==='coins'?'#f5c542':'#fff');txt(rar[0],W/2,cy+178,14,1,rar[1]);txt((r.adv?'Advent reward · ':r.bonus?'Free reward · ':'')+RTAG[r.k],W/2,cy+198,13,0,'#8a90a6');g.globalAlpha=1;
+txt(resName(r),W/2,cy+150,r.k==='coins'?34:26,1,r.k==='coins'?'#f5c542':'#fff');txt(rar[0],W/2,cy+178,14,1,rar[1]);txt((r.adv?'Advent reward · ':r.bonus?'Free reward · ':(r.cn&&r.cn!=='Crate'?r.cn+' · ':''))+RTAG[r.k],W/2,cy+198,13,0,'#8a90a6');g.globalAlpha=1;
 if(u>.9)btn(crateIdx<n-1?'Next':(n>1?'See all rewards':'Done'),W/2,cy+260,220,50,'#3b82f6',()=>{if(crateIdx<n-1){crateIdx++;crateT=performance.now()}else if(n>1){crateIdx=n}else{scr=crateBack}},'#fff')}
 const F=(p,b)=>(b?'bold ':'')+p+'px -apple-system,system-ui,sans-serif';
 let W,H,RW,RX,LW,CW,CH,carY,SAT=0;
@@ -394,7 +398,7 @@ for(const f of fl){f.y-=40*dt;f.l-=dt*1.2}fl=fl.filter(f=>f.l>0);
 score=Math.floor(dist/H*10)+bonus;if(score>=nextMs){nextMs+=100;sfx('mile');fl.push({t:(nextMs-100)+' m!',x:carX,y:carY-CH*1.6,l:1})}}
 
 function crash(){state='over';overAt=performance.now();flash=1;sfx('crash');stopMusic();
-D.st.runs++;advTrack('runs',1);advTrack('dist',score);advTrack('reach',score);scr='menu';{const n=Math.floor(score/10);dcLast=n;cr+=n;D.coins+=n;D.st.coins+=n}if(score>D.best){D.best=score;newBest=true}
+D.st.runs++;advTrack('runs',score);advTrack('dist',score);advTrack('reach',score);scr='menu';{const n=Math.floor(score/10);dcLast=n;cr+=n;D.coins+=n;D.st.coins+=n}if(score>D.best){D.best=score;newBest=true}
 if(score>0){D.list.push(score);D.list.sort((a,b)=>b-a);D.list=D.list.slice(0,5)}
 D.day=today();save()}
 const rnd=(a,b)=>a+Math.random()*(b-a),pk=a=>a[Math.random()*a.length|0];
@@ -550,7 +554,7 @@ btn('🚗 Locker',W/2-82,H*.5,152,44,'#3b82f6',openLocker,'#fff');btn('🛒 Shop
 const ev=['tg','xm','ny'].filter(k=>SEA[k]).map(k=>SEAN[k][0]).join(' + ');if(ev)txt('🎉 '+ev+' event!',W/2,H*.545,14,1,'#f5c542');
 txt("Today's best",W/2,H*.58,18,1,'#f5c542');
 for(let i=0;i<5;i++)txt((i+1)+'.  '+(D.list[i]!=null?D.list[i]+' m':'—'),W/2,H*.615+i*H*.035,17,0,D.list[i]!=null?'#fff':'#6b7084');
-txt('v40',W/2,H*.93,12,0,'#555a6e');
+txt('v42',W/2,H*.93,12,0,'#555a6e');
 btn(over?'Retry':'Start',W/2,H*.83,220,54,'#e5484d',startGame,'#fff');
 btn('⚙️',34,SAT+62,46,42,'#2b2f3d',()=>{scr='settings';confirmReset=false},'#fff');
 btn('🏆',W-34,SAT+62,46,42,'#2b2f3d',()=>{scr='ach';ap=0},'#fff');
